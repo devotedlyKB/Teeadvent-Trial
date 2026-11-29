@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein persönlicher Guide zu chinesischen Tees, Anbaugebieten und Zubereitungsmethoden.">
+
+  <title>Eine Reise durch chinesische Tees im Advent</title>
+
+  <style>
+    :root {
+      --paper: #f7f3eb;
+      --paper-dark: #ede5d5;
+      --ink: #26342b;
+      --muted: #667168;
+      --green: #41604a;
+      --green-light: #dce7d9;
+      --gold: #b37a32;
+      --gold-light: #f1e4c5;
+      --line: #d8d0c1;
+      --white: #fffdf8;
+      --shadow: 0 8px 25px rgba(45, 50, 38, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--gold);
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Kopfbereich */
+
+    header {
+      background:
+        linear-gradient(135deg, rgba(31, 55, 38, 0.92), rgba(67, 91, 60, 0.88)),
+        var(--green);
+      color: #fffdf8;
+      padding: 72px 0 58px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #ead7ac;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(2.3rem, 6vw, 4.7rem);
+      font-weight: normal;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin: 22px 0 0;
+      color: #edf1e9;
+      font-size: 1.13rem;
+    }
+
+    .tea-note {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 10px 15px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      color: #fffdf8;
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    /* Navigation */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+    }
+
+    nav .container {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-top: 13px;
+      padding-bottom: 13px;
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* Allgemeine Bereiche */
+
+    main {
+      padding: 26px 0 80px;
+    }
+
+    section {
+      padding: 55px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-child {
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: normal;
+      color: var(--green);
+    }
+
+    h3 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--green);
+    }
+
+    .section-intro {
+      max-width: 760px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .info-box {
+      margin: 25px 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--gold);
+      background: var(--gold-light);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .region {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .region::after {
+      content: "茶";
+      position: absolute;
+      right: 16px;
+      bottom: -20px;
+      color: rgba(65, 96, 74, 0.08);
+      font-size: 5.5rem;
+      line-height: 1;
+    }
+
+    .region h3,
+    .region p,
+    .region ul {
+      position: relative;
+      z-index: 1;
+    }
+
+    .region ul {
+      padding-left: 19px;
+      margin-bottom: 0;
+    }
+
+    /* Zubereitung */
+
+    details {
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 18px 20px;
+      color: var(--green);
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    summary:hover {
+      background: #faf7ef;
+    }
+
+    .details-content {
+      padding: 0 20px 20px;
+    }
+
+    .brew-data {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .brew-data div {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--green-light);
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .brew-data strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--green);
+    }
+
+    /* Tabelle */
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 670px;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--green-light);
+      color: var(--green);
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Teeproben */
+
+    .tea-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .tea-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .tea-number {
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: 0.76rem;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tea-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .placeholder {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .tea-meta {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      padding: 35px 0 50px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 52px 0 44px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+
+      .card,
+      .tea-card {
+        padding: 18px;
+      }
+    }
+
+    @media print {
+      nav {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      header {
+        padding: 30px 0;
+        background: white;
+        color: black;
+      }
+
+      header .intro,
+      header .tea-note,
+      .eyebrow {
+        color: black;
+      }
+
+      section {
+        padding: 25px 0;
+      }
+
+      .card,
+      .tea-card,
+      details {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <p class="eyebrow">Entdeckerkompass · 品茶指南</p>
+      <h1>Eine adventliche Reise durch die Welt chinesischer Tees</h1>
+      <p class="intro">
+        Diese Seite begleitet die Teeproben in deinem Kallender. Sie bietet einen
+        kurzen Überblick über wichtige Anbaugebiete, Teearten und
+        Zubereitungsmethoden – und natürlich Informationen zu den einzelnen Tees.
+      </p>
+      <span class="tea-note">Nimm dir Zeit, probiere aus und vertraue auch deinem eigenen Geschmack.</span>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="#einfuehrung">Einführung</a>
+      <a href="#anbaugebiete">Anbaugebiete</a>
+      <a href="#teearten">Teearten</a>
+      <a href="#zubereitung">Zubereitung</a>
+      <a href="#tees">Die Teeproben</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="einfuehrung">
+      <h2>Einführung</h2>
+      <p class="section-intro">
+        Tee ist kein einheitliches Getränk: Klima, Boden, Höhenlage, Sorte der
+        Teepflanze, Erntezeit und Verarbeitung können den Geschmack stark verändern.
+        Selbst zwei Tees derselben Kategorie können vollkommen unterschiedlich wirken.
+      </p>
+
+      <div class="info-box">
+        <strong>Hinweis zur Zubereitung:</strong>
+        Die angegebenen Werte sind Empfehlungen, keine festen Regeln. Wenn ein Tee zu
+        bitter, kräftig oder dünn schmeckt, lohnt es sich, Temperatur, Blattmenge oder
+        Ziehzeit anzupassen. Tee zu trinken bedeutet auch, zu experimentieren.
+      </div>
+    </section>
+
+    <section id="anbaugebiete">
+      <h2>Wichtige Anbaugebiete in China</h2>
+      <p class="section-intro">
+        China ist groß und klimatisch äußerst vielfältig. Von subtropischen,
+        feuchten Bergregionen bis zu wärmeren Küstenlandschaften entstehen sehr
+        unterschiedliche Teestile. Viele Regionen haben eigene lokale Kultivare
+        und lange Traditionen der Teeherstellung.
+      </p>
+
+      <div class="grid">
+        <article class="card region">
+          <h3>Yunnan 云南</h3>
+          <p>
+            Yunnan im Südwesten Chinas gilt als eine der Ursprungsregionen der
+            Teepflanze. Das subtropische Klima und alte Teebäume prägen viele Tees der Region.
+          </p>
+          <ul>
+            <li>Heimat der Pu’er-Tees</li>
+            <li>häufig großblättrige Teepflanzen</li>
+            <li>auch Dian Hong, ein roter Tee, stammt aus Yunnan</li>
+          </ul>
+        </article>
+
+        <article class="card region">
+          <h3>Fujian 福建</h3>
+          <p>
+            Fujian an der südöstlichen Küste ist eines der bedeutendsten Teegebiete
+            Chinas und bekannt für eine außergewöhnliche Vielfalt.
+          </p>
+          <ul>
+            <li>Weiße Tees wie Bai Mudan oder Silver Needle</li>
+            <li>Oolong-Tees wie Tie Guan Yin und Wuyi Yancha</li>
+            <li>auch wichtige Herkunftsregion roter Tees</li>
+          </ul>
+        </article>
+
+        <article class="card region">
+          <h3>Guangdong 广东</h3>
+          <p>
+            Guangdong ist besonders für die aromatischen Dancong-Oolongs aus dem
+            Gebiet der Phoenix Mountains bekannt.
+          </p>
+          <ul>
+            <li>stark duftende, oft florale Oolongs</li>
+            <li>Phoenix Dancong 凤凰单丛</li>
+            <li>warm-feuchtes, subtropisches Klima</li>
+          </ul>
+        </article>
+
+        <article class="card region">
+          <h3>Jiangnan 江南</h3>
+          <p>
+            Die Region südlich des Jangtse, unter anderem Zhejiang, Jiangsu und
+            Anhui, ist berühmt für zahlreiche klassische Grüntees.
+          </p>
+          <ul>
+            <li>Longjing 龙井 aus Zhejiang</li>
+            <li>Bi Luo Chun 碧螺春 aus Jiangsu</li>
+            <li>Huangshan Maofeng 黄山毛峰 aus Anhui</li>
+          </ul>
+        </article>
+
+        <article class="card region">
+          <h3>Hunan &amp; Hubei 湖南 · 湖北</h3>
+          <p>
+            Zentralchinesische Provinzen mit langer Teegeschichte. Hier entstehen
+            unter anderem Grüntees, gelbe Tees und dunkle, nachfermentierte Tees.
+          </p>
+          <ul>
+            <li>Junshan Yinzhen, ein berühmter gelber Tee</li>
+            <li>Anhua Hei Cha, ein dunkler Tee aus Hunan</li>
+            <li>vielfältige regionale Teestile</li>
+          </ul>
+        </article>
+
+        <article class="card region">
+          <h3>Taiwan 台湾</h3>
+          <p>
+            Taiwan ist teekulturell eng mit den chinesischen Teetraditionen, vor allem aus Fujian und Guangdong verbunden.
+            Die bergigen Anbaugebiete bringen besonders geschätzte Hochland-Oolongs hervor. Mit zunehmender Höhe wachen die Teepflanzen langsamer, was deren Inhaltsstoffe und Geschmack reichhaltiger macht.
+          </p>
+          <ul>
+            <li>feuchtes subtropisches Klima</li>
+            <li>Teegärten in hohen Lagen</li>
+            <li>z. B. Dong Ding und Gao Shan Oolong</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="teearten">
+      <h2>Die wichtigsten Teearten</h2>
+      
+      <p class="section-intro">
+        Alle „echten“ Tees stammen von der Pflanze <em>Camellia sinensis</em>.
+        Die Kategorien entstehen vor allem durch unterschiedliche Verarbeitung:
+        Welken, Erhitzen, Rollen, Oxidation, Rösten und gegebenenfalls Reifung
+        oder Nachfermentation.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Teeart</th>
+              <th>Verarbeitung</th>
+              <th>Typischer Charakter</th>
+              <th>Beispiele</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Weißer Tee</strong><br>白茶 · Bai Cha</td>
+              <td>Schonend gewelkt und getrocknet, meist nur wenig verarbeitet.</td>
+              <td>Zart, weich, blumig, honigartig oder fruchtig; gereifte Varianten können dunkler und würziger werden.</td>
+              <td>Silver Needle, Bai Mudan, Shou Mei</td>
+            </tr>
+            <tr>
+              <td><strong>Grüner Tee</strong><br>绿茶 · Lü Cha</td>
+              <td>Die Oxidation wird früh durch Hitze gestoppt – durch Rösten in der Pfanne oder Dämpfen.</td>
+              <td>Frisch, vegetal, nussig, kastanienartig, grasig oder blumig.</td>
+              <td>Longjing, Bi Luo Chun, Maojian</td>
+            </tr>
+            <tr>
+              <td><strong>Gelber Tee</strong><br>黄茶 · Huang Cha</td>
+              <td>Ähnlich wie Grüntee, aber mit einer zusätzlichen, sanften „Versiegelungs“- bzw. Ruhephase.</td>
+              <td>Oft milder und runder als Grüntee, mit gelblich-süßen Noten.</td>
+              <td>Junshan Yinzhen, Mengding Huangya</td>
+            </tr>
+            <tr>
+              <td><strong>Oolong</strong><br>乌龙茶 · Wu Long Cha</td>
+              <td>Teiloxidiert; häufig gerollt und teilweise zusätzlich geröstet.</td>
+              <td>Sehr vielfältig: floral und frisch bis mineralisch, cremig, fruchtig oder röstig.</td>
+              <td>Tie Guan Yin, Da Hong Pao, Dancong</td>
+            </tr>
+            <tr>
+              <td><strong>Roter Tee</strong><br>红茶 · Hong Cha</td>
+              <td>Weitgehend oxidiert. In Deutschland meist als „Schwarztee“ bezeichnet.</td>
+              <td>Malzig, karamellig, fruchtig, schokoladig, honigartig oder würzig.</td>
+              <td>Dian Hong, Keemun, Lapsang Souchong</td>
+            </tr>
+            <tr>
+              <td><strong>Dunkler Tee</strong><br>黑茶 · Hei Cha</td>
+              <td>Nachfermentierte bzw. mikrobiell gereifte Tees. Pu’er gehört zu dieser Gruppe.</td>
+              <td>Erdig, holzig, dunkel, manchmal süß, kampferartig oder trockenfruchtig.</td>
+              <td>Pu’er Sheng, Pu’er Shou, Liu Bao, Anhua Hei Cha</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <strong>Frische und Lagerung:</strong>
+        Viele Grüntees schmecken am besten frisch und sollten kühl, trocken,
+        dunkel und luftdicht gelagert werden. Manche weißen, dunklen und Pu’er-Tees
+        können sich dagegen über Jahre verändern und weiterentwickeln.
+      </div>
+    </section>
+
+    <section id="zubereitung">
+      <h2>Zubereitungsmethoden</h2>
+      <p class="section-intro">
+        Es gibt nicht die eine richtige Methode. Je nach Tee, Alltagssituation und
+        persönlichem Geschmack kann derselbe Tee in der Tasse, in einer großen
+        Kanne oder im Gongfu-Stil ganz anders erlebt werden.
+      </p>
+
+      <details open>
+        <summary>Tassenaufguss · unkompliziert und alltagstauglich</summary>
+        <div class="details-content">
+          <p>
+            Einige Blätter kommen direkt in eine Tasse oder ein Glas und werden mit
+            heißem Wasser aufgegossen. Die Blätter bleiben beim Trinken in der Tasse
+            und können mehrmals erneut aufgegossen werden.
+          </p>
+
+          <div class="brew-data">
+            <div><strong>Blattmenge</strong>ca. 2–4 g auf 250 ml</div>
+            <div><strong>Aufgüsse</strong>oft 2–4, je nach Tee</div>
+            <div><strong>Geeignet für</strong>Grüntee, Weißtee, Oolong, rote Tees</div>
+          </div>
+
+          <p>
+            <strong>Hinweis:</strong> Sehr kleine oder gebrochene Blätter können beim
+            Trinken stören. Ein Teesieb, eine Tasse mit Einsatz oder vorsichtiges
+            Trinken hilft.
+          </p>
+
+          <p>
+            <strong>Tipp:</strong> Vor dem letzten Schluck etwas heißes Wasser
+            nachgießen. So verteilt sich das konzentrierte Aroma am Tassenboden wieder.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Gongfu Cha · viele kurze Aufgüsse</summary>
+        <div class="details-content">
+          <p>
+            Beim Gongfu-Stil wird relativ viel Tee in einem kleinen Gefäß – meist
+            Gaiwan oder kleiner Teekanne – mehrfach und nur kurz aufgegossen. Dadurch
+            lässt sich verfolgen, wie sich Duft, Geschmack und Textur von Aufguss zu
+            Aufguss verändern.
+          </p>
+          <p>
+  <strong>Video-Einführungen:</strong><br>
+  <a href="https://www.youtube.com/watch?v=n091AUfV6g8" target="_blank" rel="noopener noreferrer">
+    Einfache visuelle Einführung in den Prozess auf Deutsch ↗
+  </a><br>
+  <a href="https://www.youtube.com/watch?v=OZ_7sfEf9-8&t=9s" target="_blank" rel="noopener noreferrer">
+    Die beste Einführung als umfassende Serie, aber auf Englisch ↗
+  </a>
+</p>
+
+          <div class="brew-data">
+            <div><strong>Gefäßgröße</strong>typisch 80–180 ml</div>
+            <div><strong>Blattmenge</strong>ca. 4–8 g, je nach Tee</div>
+            <div><strong>Ziehzeit</strong>oft 5–40 Sekunden</div>
+            <div><strong>Aufgüsse</strong>häufig 5–10 oder mehr</div>
+          </div>
+
+          <p>
+            Besonders geeignet ist diese Methode für Oolong, Pu’er, weiße Tees und
+            hochwertige rote Tees. Sie braucht etwas Aufmerksamkeit und ist, 
+            durch das wiederholte Teilen, ein Gesellschaftserlebnis.
+          </p>
+
+          <p>
+            <strong>Zum Einstieg:</strong> Ein einfacher Gaiwan aus Porzellan mit etwa
+            100 ml Volumen ist günstig, vielseitig und geschmacksneutral.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Große Teekanne · wenig Aufwand für mehrere Personen</summary>
+        <div class="details-content">
+          <p>
+            Für mehrere Personen oder einen entspannten Nachmittag eignet sich eine
+            größere Kanne. Der Tee zieht länger als beim Gongfu-Stil und wird dann in
+            Tassen ausgeschenkt.
+          </p>
+
+          <div class="brew-data">
+            <div><strong>Blattmenge</strong>ca. 2–5 g auf 500 ml</div>
+            <div><strong>Ziehzeit</strong>meist 3–5 Minuten</div>
+            <div><strong>Aufgüsse</strong>oft mindestens 2</div>
+          </div>
+
+          <p>
+            <strong>Tipp für empfindliche Tees:</strong> Bei manchen Grüntees und
+            sehr frischen Oolongs kann es helfen, den Deckel nicht sofort vollständig
+            zu schließen. Dadurch bleibt der Aufguss etwas kühler und frischer.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Kochen · für robuste oder gereifte Tees</summary>
+        <div class="details-content">
+          <p>
+            Einige kräftige, gereifte oder nachfermentierte Tees lassen sich auch
+            kochen. Besonders bei dunklen Tees, älterem weißen Tee oder manchen
+            roten Tees kann das neue, tiefere und wärmere Aromen hervorbringen.
+          </p>
+
+          <div class="brew-data">
+            <div><strong>Geeignet für</strong>Pu’er, Hei Cha, ältere weiße Tees, einige rote Tees</div>
+            <div><strong>Kochzeit</strong>oft 5–10 Minuten bei niedriger bis mittlerer Hitze</div>
+            <div><strong>Menge</strong>eher sparsam beginnen</div>
+          </div>
+
+          <p>
+            <strong>Tipp:</strong> Die Blätter können zunächst mehrfach im Gaiwan
+            aufgegossen und anschließend noch einmal sanft gekocht werden. So holt
+            man oft einen letzten, weicheren Aufguss aus ihnen heraus.
+          </p>
+
+          <p>
+            In verschiedenen Teekulturen werden gereiften Tees traditionelle
+            gesundheitliche Eigenschaften zugeschrieben. Sie ersetzen jedoch keine
+            medizinische Beratung oder Behandlung.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <section id="tees">
+      <h2>Die Teeproben</h2>
+      <p class="section-intro">
+        Hier werden die zwölf Tees aus diesem Paket vorgestellt. Zu jeder Probe
+        kommen später Herkunft, Geschmacksprofil und konkrete Brühhinweise.
+      </p>
+
+      <div class="tea-list">
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 01 · Oolong</div>
+    <h3>Jian’ou Aijiao-Oolong</h3>
+    <p>
+      Ein Oolong aus Fujian, der nach Art eines Wuyi-Felsentees
+      (<em>Yancha</em>) verarbeitet wurde. Er verbindet fruchtige und blumige
+      Noten mit einem kräftigeren Charakter.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Jian’ou, Fujian, China<br>
+      <strong>Aroma:</strong> fruchtig, blumig, eventuell leicht röstig oder mineralisch
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Gut geeignet für Tasse, Gongfu Cha und große Kanne.
+      Für Gongfu: 5 g auf 100 ml, 95–100 °C, zunächst 15–25 Sekunden.
+    </p>
+    <div class="tea-meta">Fujian · Oolong · Yancha-Stil</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 02 · Grüner Tee</div>
+    <h3>Bi Luo Chun 碧螺春</h3>
+    <p>
+      Bi Luo Chun gehört zu den bekanntesten chinesischen Grüntees. Die feinen,
+      gedrehten Blätter ergeben einen frischen und leichten Aufguss.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Jiangnan, China<br>
+      <strong>Aroma:</strong> frisch, grasig, vegetal, zart und möglicherweise leicht blumig
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Gut geeignet für Tasse, Gongfu Cha und große Kanne.
+      Nicht mit kochendem Wasser aufgießen: 75–85 °C sind ein guter Ausgangspunkt.
+      Für die Tasse: 2–3 g auf 250 ml, etwa 1,5–2 Minuten.
+    </p>
+    <div class="tea-meta">Jiangnan · Grüner Tee · frisch und zart</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 03 · Weißer Tee</div>
+    <h3>Bai Mudan 白牡丹 · Fuding</h3>
+    <p>
+      Bai Mudan, „Weiße Pfingstrose“, ist ein klassischer weißer Tee aus Fuding.
+      Er besteht meist aus jungen Blättern und Knospen und ist voller als ein reiner Knospentee.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Fuding, Fujian, China<br>
+      <strong>Aroma:</strong> weich, blumig, mild, eventuell honigartig oder fruchtig
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha und große Kanne.
+      Bei älterem oder gereiftem Bai Mudan kann auch Kochen interessant sein.
+      Für Gongfu: 5 g auf 100 ml, 90–95 °C, etwa 20–30 Sekunden.
+    </p>
+    <div class="tea-meta">Fuding · Weißer Tee · Bai Mudan</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 04 · Roter Tee</div>
+    <h3>Golden Hair Dian Hong</h3>
+    <p>
+      Ein roter Tee aus Yunnan. In Deutschland wird diese Kategorie meist als
+      Schwarztee bezeichnet; in China heißt sie <em>Hong Cha</em>, also „roter Tee“.
+      Die goldenen Blattspitzen geben diesem Stil seinen Namen.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Yunnan, China<br>
+      <strong>Aroma:</strong> süß, malzig, honigartig, karamellig, eventuell kakaoartig
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha und große Kanne.
+      Für Gongfu: 5 g auf 100 ml, 95 °C, zunächst 15–25 Sekunden.
+      Für die Tasse: 3 g auf 250 ml, 90–95 °C, etwa 2–3 Minuten.
+    </p>
+    <div class="tea-meta">Yunnan · Roter Tee · goldene Blattspitzen</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 05 · Roter Tee</div>
+    <h3>Wilder Roter Tee</h3>
+    <p>
+      Ein roter Tee aus großblättrigem Material aus Yunnan. „Wild“ kann je nach
+      Herkunft bedeuten, dass die Teepflanzen wild wachsen, verwildert sind oder
+      von einer wildnahen Varietät stammen.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Yunnan, China<br>
+      <strong>Besonderheit:</strong> großblättriger Tee<br>
+      <strong>Aroma:</strong> noch entdecken und ergänzen
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha und große Kanne.
+      Für Gongfu: 5 g auf 100 ml, 95–100 °C, zunächst 15–25 Sekunden.
+    </p>
+    <div class="tea-meta">Yunnan · Roter Tee · großblättrig</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 06 · Oolong</div>
+    <h3>Mi Lan Xiang Dancong 蜜兰香单丛</h3>
+    <p>
+      <em>Mi Lan Xiang</em> bedeutet ungefähr „Honig-Orchideen-Duft“. Dieser
+      Dancong-Oolong ist für seinen intensiven, lang anhaltenden Duft bekannt.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Guangdong, China<br>
+      <strong>Aroma:</strong> Honig, Orchideen, reife Früchte, florale Süße
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha und große Kanne.
+      Besonders spannend im Gongfu-Stil: 5–6 g auf 100 ml, 95–100 °C,
+      zunächst nur 10–20 Sekunden ziehen lassen.
+    </p>
+    <div class="tea-meta">Guangdong · Oolong · Honig-Orchideen-Duft</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 07 · Weißer Tee</div>
+    <h3>Bai Mudan 白牡丹 · zweite Probe</h3>
+    <p>
+      Eine zweite Bai-Mudan-Probe aus Fujian. Sie lädt dazu ein, Unterschiede
+      zwischen Ernte, Blattmaterial, Herkunft und Lagerung direkt zu vergleichen.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Fujian, China<br>
+      <strong>Aroma:</strong> noch entdecken und ergänzen
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha und große Kanne.
+      Bei älterem oder gereiftem Material kann der Tee auch sanft gekocht werden.
+      Für Gongfu: 5 g auf 100 ml, 90–95 °C, etwa 20–30 Sekunden.
+    </p>
+    <div class="tea-meta">Fujian · Weißer Tee · Vergleichsprobe</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 08 · Oolong</div>
+    <h3>Taiwanesischer Hochgebirgstee</h3>
+    <p>
+      Ein Oolong aus Taiwan aus dem Jahr 2026. Tees aus höheren Lagen sind oft
+      für ihre weiche Textur, ihre frische Süße und ihr florales Aroma bekannt.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Taiwan<br>
+      <strong>Jahrgang:</strong> 2026<br>
+      <strong>Aroma:</strong> floral, frisch, weich, cremig, süß
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha und große Kanne.
+      Für Gongfu: 5 g auf 100 ml, 90–95 °C, etwa 20–30 Sekunden.
+      Nicht zu heiß und nicht zu lange ziehen lassen.
+    </p>
+    <div class="tea-meta">Taiwan · Hochgebirgs-Oolong · Jahrgang 2026</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 09 · Dunkler Tee</div>
+    <h3>Liu Bao 六堡茶</h3>
+    <p>
+      Liu Bao ist ein dunkler, nachfermentierter Tee aus Guangxi. Er gehört zur
+      Kategorie <em>Hei Cha</em> und ist kein Schwarztee im üblichen deutschen Sinn.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Guangxi, China<br>
+      <strong>Jahrgang:</strong> 2019<br>
+      <strong>Aroma:</strong> erdig, holzig, dunkel, weich, eventuell nussig oder fruchtig
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha, große Kanne und Kochen.
+      Für Gongfu: 5–6 g auf 100 ml, 95–100 °C, zunächst 10–20 Sekunden.
+    </p>
+    <div class="tea-meta">Guangxi · Hei Cha · Jahrgang 2019</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 10 · Pu’er</div>
+    <h3>Gereifter Pu’er · Shou Pu’er 熟普洱</h3>
+    <p>
+      Shou Pu’er ist ein gereifter beziehungsweise beschleunigt fermentierter
+      Pu’er aus Yunnan. Er gehört zu den dunklen Tees und entwickelt meist einen
+      sehr weichen, dunklen und beruhigenden Charakter.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Yunnan, China<br>
+      <strong>Jahrgang:</strong> noch ergänzen<br>
+      <strong>Aroma:</strong> erdig, holzig, weich, dunkel, eventuell kakaoartig oder nussig
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha, große Kanne und Kochen.
+      Für Gongfu: 5–7 g auf 100 ml, 95–100 °C, zunächst 10–20 Sekunden.
+      Ein sehr kurzer Spülaufguss ist optional.
+    </p>
+    <div class="tea-meta">Yunnan · Dunkler Tee · Shou Pu’er</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 11 · Pu’er</div>
+    <h3>Grüner Pu’er · Sheng Pu’er 生普洱</h3>
+    <p>
+      Sheng Pu’er wird manchmal als „grüner Pu’er“ bezeichnet. Junger Sheng kann
+      an Grüntee erinnern, wird aber anders verarbeitet und kann über viele Jahre
+      weiterreifen und sich stark verändern.
+    </p>
+    <p>
+      <strong>Herkunft:</strong> Yunnan, China<br>
+      <strong>Jahrgang:</strong> noch ergänzen<br>
+      <strong>Aroma:</strong> frisch, kräuterartig, floral, fruchtig, bitter oder adstringierend – je nach Alter und Herkunft
+    </p>
+    <p>
+      <strong>Zubereitung:</strong> Geeignet für Tasse, Gongfu Cha und große Kanne.
+      Für jungen Sheng: 5 g auf 100 ml, 90–95 °C, zunächst 5–15 Sekunden.
+      Kürzere Ziehzeiten und etwas kühleres Wasser können Bitterkeit verringern.
+    </p>
+    <div class="tea-meta">Yunnan · Pu’er · Sheng Pu’er</div>
+  </article>
+
+  <article class="tea-card">
+    <div class="tea-number">Probe 12</div>
+    <h3>Name des Tees</h3>
+    <p class="placeholder">
+      Die zwölfte Teeprobe wird hier später ergänzt.
+    </p>
+    <div class="tea-meta">Informationen folgen</div>
+  </article>
+
+</div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <p> 茶好 · Viel Freude beim Probieren und Entdecken.</p>
+  </footer>
+
+</body>
+</html>
